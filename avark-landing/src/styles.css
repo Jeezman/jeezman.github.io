@@ -5,36 +5,28 @@
  * before paint, and the ThemeProvider keeps it in sync at runtime. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Self-hosted fonts — see @fontsource packages */
-@import "@fontsource/righteous/400.css";
-@import "@fontsource-variable/fraunces";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/GeistVF.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
-/* ─────────────────────────────────────────────────────────────────────────
- * Static brand tokens — shared across light & dark, exposed to Tailwind as
- * utilities (bg-brand-500, text-accent-500, etc.) via @theme.
- * ──────────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/fonts/GeistMonoVF.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  /* Four type voices with clear roles:
-   *   - editorial: magazine-style section headings (Fraunces variable, soft=50)
-   *   - display:   brand wordmark + display accents (Righteous)
-   *   - mono:      tickers, eyebrows, metadata (IBM Plex Mono)
-   *   - sans:      body & UI (Inter) */
-  --font-editorial: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
-  --font-display: "Righteous", ui-serif, Georgia, serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono:
-    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    monospace;
-  --font-sans:
-    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Brand orange (bitcoin). Primary identity color. */
+  /* Brand orange (Bitcoin). Primary identity accent. */
   --color-brand-50: #fff4e6;
   --color-brand-100: #ffe4bf;
   --color-brand-200: #ffcc87;
@@ -46,68 +38,64 @@
   --color-brand-800: #854700;
   --color-brand-900: #5a3000;
 
-  /* Lime accent — inherited from the Tauri app's functional accent. */
-  --color-accent-50: #f7fee7;
-  --color-accent-100: #ecfccb;
-  --color-accent-200: #d9f99d;
-  --color-accent-300: #bef264;
+  /* Functional lime accent for verification / settled states. */
   --color-accent-400: #a3e635;
   --color-accent-500: #84cc16;
   --color-accent-600: #65a30d;
-  --color-accent-700: #4d7c0f;
-  --color-accent-800: #3f6212;
-  --color-accent-900: #365314;
 
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
+  /* Motion tokens */
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
- * Semantic tokens — resolve differently in light vs. dark. US-003 wires the
- * runtime toggle; for now, default is dark, and [data-theme="light"] on any
- * ancestor (or <html>) flips the palette.
+ * Semantic tokens — dark mode uses the exact flat surface ramp:
+ * #000000 · #181818 · #1F1F1F · #272727 · #313131 · #131209
  * ──────────────────────────────────────────────────────────────────────── */
 :root {
-  /* Dark palette (default) — anthracite, not pure black. */
-  --surface: #0a0a0a;
-  --surface-muted: #141414;
-  --surface-raised: rgba(255, 255, 255, 0.05);
-  --surface-raised-hover: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --text: #f5f3ee;
-  --text-muted: rgba(245, 243, 238, 0.7);
-  --text-faint: rgba(245, 243, 238, 0.6);
-  /* Orange used as inline text. On dark we pick the lighter variant so it */
-  /* reads clearly (~7:1) against the near-black surface. */
-  --brand-text: #fa9a28; /* brand-400 */
+  --surface: #000000;
+  --surface-muted: #181818;
+  --surface-raised: #1f1f1f;
+  --surface-raised-hover: #272727;
+  --surface-warm: #131209;
+  --surface-nav: rgba(24, 24, 24, 0.72);
+  --surface-nav-solid: #181818;
+  --surface-menu: rgba(0, 0, 0, 0.92);
+  --border: #272727;
+  --border-strong: #313131;
+  --nav-highlight: rgba(255, 255, 255, 0.12);
+  --text: #ffffff;
+  --text-muted: #a3a3a3;
+  --text-faint: #737373;
+  --brand-text: #fa9a28;
+  --hero-gradient: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%);
 }
 
 [data-theme="light"] {
-  /* Warm off-white — "bone paper" feel rather than cold white. */
-  --surface: #f5f3ee;
-  --surface-muted: #ebe7de;
-  --surface-raised: rgba(17, 24, 39, 0.04);
-  --surface-raised-hover: rgba(17, 24, 39, 0.08);
-  --border: rgba(17, 24, 39, 0.12);
-  --border-strong: rgba(17, 24, 39, 0.24);
-  --text: #0a0a0a;
-  --text-muted: rgba(10, 10, 10, 0.7);
-  --text-faint: rgba(10, 10, 10, 0.6);
-  --brand-text: #b36105; /* brand-700 */
+  --surface: #fafaf8;
+  --surface-muted: #f2f1ed;
+  --surface-raised: #ffffff;
+  --surface-raised-hover: #f2f1ed;
+  --surface-warm: #fff8ee;
+  --surface-nav: rgba(250, 250, 248, 0.76);
+  --surface-nav-solid: #fafaf8;
+  --surface-menu: rgba(250, 250, 248, 0.94);
+  --border: #e5e4de;
+  --border-strong: #d4d2c9;
+  --nav-highlight: rgba(255, 255, 255, 0.8);
+  --text: #000000;
+  --text-muted: #525252;
+  --text-faint: #737373;
+  --brand-text: #b36105;
+  --hero-gradient: linear-gradient(90deg, #000000 0%, #666666 100%);
 }
 
-/* Expose the semantic tokens to Tailwind utilities (`bg-surface`, `text-muted`,
- * `border-default`, etc.) without losing the var() indirection. */
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-surface-raised: var(--surface-raised);
   --color-surface-raised-hover: var(--surface-raised-hover);
+  --color-surface-warm: var(--surface-warm);
   --color-border-default: var(--border);
   --color-border-strong: var(--border-strong);
   --color-text: var(--text);
@@ -116,13 +104,296 @@
   --color-brand-text: var(--brand-text);
 }
 
-/* Global focus-visible fallback — ensures every keyboard-reachable element
- * shows a ring even if the component forgets to style focus explicitly.
- * Components that add their own focus-visible ring override this. */
+/* ─────────────────────────────────────────────────────────────────────────
+ * Named Text Styles (Tailwind scale steps, size-specific tracking, no italic)
+ * ──────────────────────────────────────────────────────────────────────── */
+.heading-1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .heading-1 {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+}
+
+.heading-2 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .heading-2 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+.heading-3 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .heading-3 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.heading-4 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.body-1 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.body-2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.body-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.body-5 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.button-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Hero heading text gradient — the sole gradient surface in the system. */
+.hero-heading-gradient {
+  background-image: var(--hero-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Floating translucent nav chrome */
+.floating-nav {
+  background-color: var(--surface-nav);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--nav-highlight),
+    0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="light"] .floating-nav {
+  box-shadow:
+    inset 0 1px 0 var(--nav-highlight),
+    0 10px 28px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-menu-surface {
+  background-color: var(--surface-menu);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .floating-nav {
+    background-color: var(--surface-nav-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .mobile-menu-surface {
+    background-color: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: #525252;
+    --border-strong: #737373;
+    --text-muted: #d4d4d4;
+  }
+
+  [data-theme="light"] {
+    --border: #737373;
+    --border-strong: #404040;
+    --text-muted: #262626;
+  }
+}
+
+/* Pressable tactile feedback on pointer-down */
+.pressable {
+  transition:
+    transform 140ms var(--ease-ui),
+    background-color 220ms var(--ease-base),
+    border-color 220ms var(--ease-base),
+    color 220ms var(--ease-base),
+    opacity 220ms var(--ease-base);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Gate hover lift/border shifts behind fine-pointer devices */
+.interactive-card {
+  transition:
+    border-color 300ms var(--ease-base),
+    background-color 300ms var(--ease-base),
+    transform 300ms var(--ease-base);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface-raised-hover);
+  }
+}
+
+/* Global focus-visible ring */
 :focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 html {
@@ -133,80 +404,23 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  .pressable:active {
+    transform: none;
+  }
 }
 
 html,
 body {
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
- * Grain overlay — fixed, low-opacity SVG noise. Gives the whole site a
- * printed-paper texture that's impossible to pin down but instantly reads
- * as "this wasn't vibe-coded in a weekend".
- * ──────────────────────────────────────────────────────────────────────── */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  background-size: 200px 200px;
-}
-
-[data-theme="light"] body::before {
-  opacity: 0.08;
-  mix-blend-mode: multiply;
-}
-
-/* Every interactive region must sit above the grain. */
-header,
-main,
-footer {
-  position: relative;
-  z-index: 2;
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
- * Ticker marquee — infinite horizontal scroll. One track with duplicated
- * content so the seam is invisible.
- * ──────────────────────────────────────────────────────────────────────── */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 40s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}
-
-/* ─────────────────────────────────────────────────────────────────────────
- * Fraunces opsz / soft axes — tune editorial face for large display sizes.
- * Soft=50 rounds the terminals slightly, opsz 144 activates display cut.
- * ──────────────────────────────────────────────────────────────────────── */
-.font-editorial {
-  font-variation-settings:
-    "opsz" 144,
-    "SOFT" 50,
-    "WONK" 0;
-  letter-spacing: -0.02em;
+  overflow-x: clip;
+  transition:
+    background-color 240ms var(--ease-base),
+    color 240ms var(--ease-base);
 }

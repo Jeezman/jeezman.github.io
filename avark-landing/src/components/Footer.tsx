@@ -4,18 +4,20 @@ import { SECTIONS } from "../sections";
 
 export function Footer() {
   const year = new Date().getFullYear();
+
   return (
-    <footer className="relative overflow-hidden border-t border-border-default bg-surface">
-      <div className="mx-auto max-w-7xl px-6 pt-20 pb-8">
+    <footer className="bg-surface">
+      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
-          <div>
-            <div className="flex items-center gap-3">
-              <Mark className="h-10 w-10" />
-              <Wordmark size="text-3xl" />
-            </div>
-            <p className="mt-6 font-editorial text-2xl font-light italic tracking-tight text-text md:text-3xl max-w-md">
-              {TAGLINE}
-            </p>
+          <div className="flex flex-col items-start gap-4">
+            <a
+              href="#top"
+              className="pressable flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              <Mark className="h-7 w-7" />
+              <Wordmark size="text-xl" />
+            </a>
+            <p className="body-6 max-w-sm text-text-muted">{TAGLINE}</p>
           </div>
 
           <FooterColumn title="Product">
@@ -26,43 +28,25 @@ export function Footer() {
             ))}
           </FooterColumn>
 
-          <FooterColumn title="Community">
+          <FooterColumn title="Resources">
             <FooterLink href={BRAND.githubUrl} external>
-              GitHub
+              GitHub repository
             </FooterLink>
             <FooterLink href={BRAND.arkadeDocsUrl} external>
-              Arkade docs
+              Arkade documentation
+            </FooterLink>
+            <FooterLink href={`${BRAND.githubUrl}/releases`} external>
+              Releases
+            </FooterLink>
+            <FooterLink href={`${BRAND.githubUrl}/issues`} external>
+              Report an issue
             </FooterLink>
           </FooterColumn>
         </div>
 
-        {/* Giant wordmark bleeding off the bottom — the closer.
-            Uses a tight clip and generous negative margin so it reads as
-            architecture, not decoration. */}
-        <div
-          aria-hidden="true"
-          className="relative mt-16 overflow-hidden"
-          style={{ height: "clamp(8rem, 22vw, 18rem)" }}
-        >
-          <div
-            className="absolute inset-x-0 -bottom-[0.3em] text-center leading-[0.82] tracking-[0.02em]"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(9rem, 32vw, 28rem)",
-              color: "var(--text)",
-              opacity: 0.08,
-              WebkitTextStroke: "1px var(--text)",
-              // @ts-expect-error textStroke is a valid CSS property for modern browsers
-              textStroke: "1px var(--text)",
-            }}
-          >
-            AVARK
-          </div>
-        </div>
-
-        <div className="relative flex flex-col gap-3 border-t border-border-default pt-6 font-mono text-xs uppercase tracking-[0.25em] text-text-muted sm:flex-row sm:justify-between">
-          <p>Built on Arkade</p>
-          <p>© {year} Avark — MIT</p>
+        <div className="mt-16 flex flex-col gap-3 border-t border-border-default pt-6 caption-4 font-mono text-text-faint sm:flex-row sm:items-center sm:justify-between">
+          <p>Built on Arkade · Self custody Bitcoin</p>
+          <p>© {year} Avark · MIT License</p>
         </div>
       </div>
     </footer>
@@ -78,10 +62,10 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-text-faint mb-5">
+      <h4 className="caption-3 mb-4 font-mono uppercase tracking-[0.12em] text-text-faint">
         {title}
       </h4>
-      <ul className="space-y-3 text-sm">{children}</ul>
+      <ul className="flex flex-col gap-3">{children}</ul>
     </div>
   );
 }
@@ -102,7 +86,7 @@ function FooterLink({
     <li>
       <a
         href={href}
-        className="text-text-muted transition-colors hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm"
+        className="body-6 rounded-sm text-text-muted transition-colors duration-200 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         {...externalProps}
       >
         {children}

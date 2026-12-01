@@ -24,7 +24,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={cycle}
       aria-label={`${LABELS[preference]} (click to cycle)`}
       title={LABELS[preference]}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-default text-text-muted transition-colors hover:bg-surface-raised-hover hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${className}`}
+      className={`pressable inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-default bg-surface-raised text-text-muted hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${className}`}
     >
       <Icon className="h-4 w-4" />
     </button>

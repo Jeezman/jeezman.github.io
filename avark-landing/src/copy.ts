@@ -1,136 +1,93 @@
 /**
- * ⚠️ PLACEHOLDER COPY — see US-014 and COPY-REVIEW.md. All user-facing strings
- * in this file are first-pass drafts and must be reviewed before the deploy is
- * publicly announced.
- *
- * Rules:
- * - Never hardcode user-facing copy in components. Import from here.
- * - When a string changes, also update COPY-REVIEW.md so the review checklist
- *   stays in sync.
+ * Single source of truth for all user facing Avark landing page copy.
+ * Keep copy specific, benefit driven, sentence case, and free of hyphens.
  */
 
 export const HERO = {
-  // TAGLINE comes from brand.ts — this file owns the *supporting* copy.
+  eyebrow: "Ark native Bitcoin wallet",
+  headlineLines: ["Bitcoin without", "the waiting."],
   subhead:
-    "A self-custody Bitcoin wallet built on Arkade. Lightning-fast spends, keys that stay yours, no custodian standing between you and your sats.",
-  primaryCta: "View on GitHub",
-  // Used when a release has been published — version is appended at render.
+    "A self custody Bitcoin wallet built on Arkade. Instant Lightning and Ark spends, keys stored in your device keychain, and zero custodians between you and your sats.",
+  primaryCta: "Get Avark on GitHub",
   releaseCta: "Download",
-  secondaryCta: "Learn more",
+  secondaryCta: "See how it works",
+  proofItems: [
+    { label: "Protocol", value: "Ark + Lightning" },
+    { label: "Custody", value: "100% self custody" },
+    { label: "License", value: "MIT open source" },
+  ],
 } as const;
 
 export const FEATURES = {
   eyebrow: "Why Avark",
-  heading: "A Bitcoin wallet that finally keeps up.",
-  lead: "Built on Arkade's Ark protocol, paired with Lightning, wrapped in an interface that respects both newcomers and power users.",
+  heading: "A Bitcoin wallet built for daily spending.",
+  lead: "Built on the Arkade protocol and paired with Lightning, designed so everyday payments feel instant while your keys stay on your device.",
   items: {
     ark: {
-      title: "Built on Ark",
+      title: "Instant Ark settlements",
       description:
-        "Native VTXOs let you hold and spend Bitcoin off-chain with settlements measured in seconds — all while custody stays with you.",
+        "Native VTXOs let you hold and spend Bitcoin off chain with settlements measured in seconds, while full custody stays with you.",
     },
     lightning: {
-      title: "Lightning spends",
+      title: "One tap Lightning spends",
       description:
-        "Send and receive Lightning in one tap. Avark handles the swaps behind the scenes, so you never have to think in channels.",
+        "Send and receive Lightning payments without opening channels or managing inbound liquidity. Avark handles swaps behind the scenes.",
     },
     boarding: {
-      title: "Boarding & settle",
+      title: "Seamless boarding and settle",
       description:
-        "On-chain UTXOs sit alongside your VTXOs. Settle to the chain when fees are low, stay off-chain when they aren't.",
+        "On chain UTXOs live right beside your VTXOs. Settle to the base chain when fees are low and stay off chain when blocks are full.",
     },
     pin: {
-      title: "PIN & biometrics",
+      title: "PIN and biometrics",
       description:
-        "Unlock with a PIN or your device's biometrics. Keys live in your OS keychain — nothing syncs to a server.",
+        "Unlock through your device secure enclave with a PIN or Face ID. Keys stay encrypted locally and never touch a cloud server.",
     },
     custody: {
-      title: "Truly self-custody",
+      title: "True self custody",
       description:
-        "Your seed, your keys. No accounts to create, no recovery emails, no custodian between you and your sats.",
+        "Your 12 word seed, your keys. No accounts to create, no recovery emails, and no custodian standing between you and your sats.",
     },
     mobile: {
-      title: "Built for mobile",
+      title: "Crafted for one hand",
       description:
-        "Every flow designed for one hand on a subway. The desktop app is the same bundle — just given more room.",
+        "Every screen is tuned for quick mobile payments on the move, with the same open source build available on macOS desktop.",
     },
   },
 } as const;
 
 export type FeatureId = keyof typeof FEATURES.items;
 
+export const TAGLINE_REVEAL = {
+  eyebrow: "Built for sovereign speed",
+  statement:
+    "Your bitcoin should move at the speed of a message, without ever leaving your keys.",
+} as const;
+
 export const HOW_IT_WORKS = {
   eyebrow: "How it works",
-  heading: "From zero to spending in under a minute.",
-  lead: "No accounts, no emails, no compromises — four steps between you and Bitcoin that actually works.",
+  heading: "From install to first spend in under a minute.",
+  lead: "No accounts, no emails, and no channel setup. Four clear steps from download to instant self custodial Bitcoin.",
   steps: [
     {
       title: "Create your wallet",
       description:
-        "Install Avark, set a PIN, and back up your 12 words. Your keys encrypt into the OS keychain — never to a server.",
+        "Install Avark, choose a PIN, and write down your 12 recovery words. Keys encrypt directly into your OS keychain.",
     },
     {
       title: "Receive Bitcoin",
       description:
-        "Share a Lightning invoice or a boarding address. Funds land in seconds and show up right in your balance.",
+        "Share a Lightning invoice, an Ark address, or an on chain boarding address. Incoming sats appear in seconds.",
     },
     {
-      title: "Spend instantly",
+      title: "Spend anywhere",
       description:
-        "Pay Lightning invoices, Ark addresses, or on-chain sats. Avark routes over the cheapest rail automatically.",
+        "Pay Lightning invoices, Ark recipients, or on chain addresses. Avark selects the fastest, lowest fee rail automatically.",
     },
     {
       title: "Renew your VTXOs",
       description:
-        "Refresh before expiry with one tap. Your Ark balance stays spendable forever, no bookkeeping required.",
-    },
-  ],
-} as const;
-
-export const FAQ = {
-  eyebrow: "FAQ",
-  heading: "Questions, answered.",
-  lead: "The short version. Longer answers live in the docs and the repo.",
-  items: [
-    {
-      question: "What is Ark?",
-      answer:
-        "Ark is a Bitcoin layer-2 protocol that lets you hold and spend Bitcoin off-chain while keeping full custody. Transactions settle in seconds and batch to the main chain periodically. Avark is built on top of it.",
-    },
-    {
-      question: "Is Avark custodial?",
-      answer:
-        "No. Avark is fully self-custody — your 12-word seed is generated on your device and never leaves it. Avark can't freeze, recover, or move your funds.",
-    },
-    {
-      question: "Which platforms does it support?",
-      answer:
-        "Mobile-first: iOS and Android are the primary targets. A macOS desktop build is also supported. Linux and Windows builds are on the roadmap.",
-    },
-    {
-      question: "When does it launch?",
-      answer:
-        "Public beta is coming soon. Watch the GitHub repo for release notes and early-access invites.",
-    },
-    {
-      question: "How do I back up my wallet?",
-      answer:
-        "On first launch, Avark shows you 12 words. Write them down on paper or metal — that's your entire backup. If you lose your device, you can restore any Avark install by entering those 12 words.",
-    },
-    {
-      question: "How is this different from a regular Lightning wallet?",
-      answer:
-        "Lightning wallets need channels, liquidity, and uptime. Avark uses Ark's VTXOs for off-chain balances and seamlessly bridges to Lightning when you need it. You get the UX of Lightning without the ops overhead.",
-    },
-    {
-      question: "Is Avark open-source?",
-      answer:
-        "Yes. Every line is public on GitHub — read the code, file an issue, or submit a patch.",
-    },
-    {
-      question: "What happens if Avark the project disappears?",
-      answer:
-        "Your seed is yours. Any Ark-compatible wallet can restore from your 12 words. Nothing in Avark's design depends on us being around.",
+        "Refresh before expiry in a single tap so your off chain balance stays spendable with zero manual bookkeeping.",
     },
   ],
 } as const;
@@ -138,33 +95,89 @@ export const FAQ = {
 export const SECURITY = {
   eyebrow: "Security",
   heading: "Your keys. Your device. Your rules.",
-  lead: "Avark is non-custodial by design. Your 12 words, your keychain, your code — nothing depends on a service we could lose.",
-  cta: "Read the source",
+  lead: "Avark is non custodial from the first line of code. Your 12 words, your hardware keychain, and public MIT source mean nothing depends on a company staying online.",
+  cta: "Inspect the source on GitHub",
   pillars: [
     {
-      title: "Non-custodial by design",
+      title: "Non custodial by design",
       description:
-        "No company holds your funds. Every balance you see is a key you control — even if Avark disappeared tomorrow, your sats remain yours.",
+        "No company holds your balance or signs on your behalf. Even if Avark disappeared tomorrow, your sats remain yours to spend.",
     },
     {
-      title: "Your seed, your keys",
+      title: "12 word local seed",
       description:
-        "12 words generated on device. You back them up on paper or metal; Avark never sees, stores, or transmits them.",
+        "Generated directly on your device. Back it up on paper or steel; Avark never sees, stores, or transmits your recovery phrase.",
     },
     {
-      title: "PIN + biometrics",
+      title: "Hardware backed keychain",
       description:
-        "Unlock flows through your OS's secure enclave. No shared secrets, no cloud backups — just a local gatekeeper you control.",
+        "Keys are stored inside iOS Keychain, Android Keystore, or macOS Keychain, protected by your device secure enclave.",
     },
     {
-      title: "OS keychain storage",
+      title: "PIN and biometric lock",
       description:
-        "Keys live in the iOS Keychain, Android Keystore, or macOS Keychain — hardware-backed where your device supports it.",
+        "Every unlock stays local to your hardware with no shared secrets and no cloud backup required.",
     },
     {
-      title: "Open-source, auditable",
+      title: "Open source and auditable",
       description:
-        "Every line of Avark is public. Read the code, file an issue, ship a patch — no black box between you and your money.",
+        "Every commit is public under the MIT license. Read the code, verify the build, or open a pull request at any time.",
     },
   ],
+} as const;
+
+export const FAQ = {
+  eyebrow: "FAQ",
+  heading: "Questions, answered.",
+  lead: "Straight answers on how Ark, Lightning, and self custody work inside Avark.",
+  items: [
+    {
+      question: "What is Ark?",
+      answer:
+        "Ark is a Bitcoin layer 2 protocol that lets you hold and spend Bitcoin off chain while keeping full self custody. Payments settle in seconds and batch to the Bitcoin base chain periodically. Avark is built natively on top of Arkade.",
+    },
+    {
+      question: "Is Avark custodial?",
+      answer:
+        "No. Avark is completely self custodial. Your 12 word seed is generated on your device and never leaves it. Nobody can freeze, censor, or move your funds.",
+    },
+    {
+      question: "Which platforms does Avark support?",
+      answer:
+        "Avark is designed mobile first for iOS and Android, with a native macOS desktop build available today. Linux and Windows builds are on the roadmap.",
+    },
+    {
+      question: "When does it launch?",
+      answer:
+        "Public beta releases are published directly on GitHub. Watch the repository for the latest builds, release notes, and platform binaries.",
+    },
+    {
+      question: "How do I back up my wallet?",
+      answer:
+        "On first launch, Avark generates 12 recovery words. Write them down on paper or metal. If you lose your phone, you can restore your balance on a new install with those 12 words.",
+    },
+    {
+      question: "How is this different from a Lightning wallet?",
+      answer:
+        "Traditional Lightning wallets require managing channels, inbound liquidity, and uptime. Avark uses Ark VTXOs for off chain balances and bridges to Lightning automatically when you pay or receive an invoice.",
+    },
+    {
+      question: "Is Avark open source?",
+      answer:
+        "Yes. Every line of code is public on GitHub under the MIT license. You can inspect the implementation, report issues, or contribute patches.",
+    },
+    {
+      question: "What happens if the Avark project stops?",
+      answer:
+        "Your seed belongs to you. Any Ark compatible wallet can restore from your 12 words, and you can unilaterally exit to the Bitcoin base chain without our permission.",
+    },
+  ],
+} as const;
+
+export const FINAL_CTA = {
+  eyebrow: "Start with Avark",
+  heading: "Take custody without the friction.",
+  subhead:
+    "Free, open source, and MIT licensed. Download the latest release or inspect every line on GitHub.",
+  reassurance: "No account required · MIT licensed · 12 word local backup",
 } as const;

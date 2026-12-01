@@ -1,41 +1,34 @@
 import { useReducedMotion, type Transition, type Variants } from "motion/react";
 
-/**
- * Shared spring used for section reveals and CTA micro-interactions. Tuned to
- * feel alive but not bouncy — stiffness high enough that items settle quickly,
- * damping high enough that they don't overshoot visibly.
- */
-export const SPRING: Transition = {
+/** Base deceleration curve for layout, reveal, and navigation transitions. */
+export const EASE_BASE = [0.22, 1, 0.36, 1] as const;
+
+/** Snappy ease-out curve for direct UI controls. */
+export const EASE_UI = [0.23, 1, 0.32, 1] as const;
+
+/** Critically damped Apple-style spring (no overshoot) for interactive controls. */
+export const SPRING_CRITICALLY_DAMPED: Transition = {
   type: "spring",
-  stiffness: 110,
-  damping: 18,
-  mass: 0.6,
+  bounce: 0,
+  duration: 0.36,
 };
 
-/**
- * Viewport config for scroll-triggered reveals. `once: true` means the
- * animation only fires the first time a section enters the viewport —
- * scrolling back and forth doesn't re-trigger, which avoids visual churn.
- */
+/** Scroll reveal transition: 650ms on the base curve. */
+export const REVEAL_TRANSITION: Transition = {
+  duration: 0.65,
+  ease: EASE_BASE,
+};
+
+/** Reveal once when 15% of the section enters the viewport. */
 export const VIEWPORT_ONCE = { once: true, amount: 0.15 } as const;
 
-/**
- * Standard stagger for children inside a viewport-triggered container.
- */
-export const STAGGER_CHILDREN = 0.08;
+/** Short stagger (50ms) so lists arrive cleanly without dragging. */
+export const STAGGER_CHILDREN = 0.05;
 
 /**
- * Hook returning the container + item Variants for a section that fades its
- * children up on scroll in a staggered sequence. Automatically collapses to
- * no-op variants when the user prefers reduced motion.
- *
- * Usage:
- *   const { container, item } = useRevealStagger();
- *   return (
- *     <motion.ul variants={container} initial="hidden" whileInView="visible" viewport={VIEWPORT_ONCE}>
- *       {items.map(() => <motion.li variants={item}>...</motion.li>)}
- *     </motion.ul>
- *   );
+ * Container + item variants for scroll-triggered section reveals.
+ * Rises 32px (Spacing-400) on the base curve; falls back to opacity-only
+ * when the user prefers reduced motion.
  */
 export function useRevealStagger(): { container: Variants; item: Variants } {
   const reduceMotion = useReducedMotion();
@@ -53,24 +46,13 @@ export function useRevealStagger(): { container: Variants; item: Variants } {
         visible: { opacity: 1, transition: { duration: 0.2 } },
       }
     : {
-        hidden: { opacity: 0, y: 24 },
-        visible: { opacity: 1, y: 0, transition: SPRING },
+        hidden: { opacity: 0, transform: "translateY(32px)" },
+        visible: {
+          opacity: 1,
+          transform: "translateY(0px)",
+          transition: REVEAL_TRANSITION,
+        },
       };
 
   return { container, item };
-}
-
-/**
- * Button/CTA micro-interaction props. Returns whileHover/whileTap objects
- * scaled down when the user prefers reduced motion.
- */
-export function useCtaMotion() {
-  const reduceMotion = useReducedMotion();
-  if (reduceMotion) {
-    return { whileHover: {}, whileTap: {} };
-  }
-  return {
-    whileHover: { y: -2 },
-    whileTap: { scale: 0.97 },
-  };
 }
